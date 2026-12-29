@@ -1,5 +1,44 @@
 # AVM - Analise de Video para Monitoramento
 
+## English — AVM: real-time video analytics MVP
+
+An independent portfolio application demonstrating how to connect a test RTSP video source to web-accessible previews and configurable computer vision rules. It illustrates backend service design, runtime coordination, detector integration, user-scoped data and event evidence.
+
+### Engineering highlights
+
+- **Video:** OpenCV-backed RTSP processing with WebSocket JPEG preview.
+- **Analytics:** configurable regions of interest, schedules and occupancy/dwell conditions; optional Ultralytics YOLO person detection with CPU or NVIDIA GPU selection.
+- **Backend:** Python, FastAPI, per-camera runtime and analytics managers.
+- **Data and identity:** JSON storage for local development or PostgreSQL with Docker Compose; Google OAuth for the authenticated demonstration.
+- **Events:** snapshots and optional email delivery, with user-scoped configuration and event history.
+
+```mermaid
+flowchart LR
+    A[Authorized RTSP test stream] --> B[RuntimeManager]
+    B --> C[FastAPI WebSocket preview]
+    B --> D[PeopleDetector - optional YOLO]
+    D --> E[AnalysisManager]
+    E --> F[Event evidence and metadata]
+    F --> G[JSON or PostgreSQL]
+    F --> H[Optional evidence email]
+    C --> I[Browser UI]
+```
+
+### Recruiter walkthrough
+
+1. Review `app/main.py` for API, authentication, WebSocket and application-lifecycle boundaries.
+2. Review `app/detectors.py` for optional detector initialization and CPU/GPU selection.
+3. Follow the local or Docker instructions below; use an authorized test stream or non-sensitive sample source.
+4. Configure a region and rule, inspect the preview and examine event handling. When the detector is unavailable, the app can show preview/ROI but detections remain empty.
+
+**Status:** MVP for demonstration, not a certified production surveillance product. A real deployment requires security and privacy review, properly configured authentication, secrets, TLS, access controls and retention. No company production credentials or proprietary SDKs are required for this public project. Avoid exposing live feeds, biometric data or third-party footage without valid authorization.
+
+[Project case study](https://elineison.github.io/#avm) · [Elevator event-processing demo](https://github.com/Elineison/elevator-dwell-analytics) · [VMS observability demo](https://github.com/Elineison/vms-ops-health-dashboard)
+
+---
+
+## Português — documentação técnica e instalação
+
 MVP autoral para demonstrar analise de video CFTV por RTSP.
 
 Os sistemas usados como referencia operacional usam SDKs/sidecars especificos por fabricante. Este MVP usa RTSP de proposito para facilitar demonstracao em portfolio, reduzir dependencias e permitir testar com cameras, NVRs ou streams de exemplo de diferentes marcas.
